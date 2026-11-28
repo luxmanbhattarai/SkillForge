@@ -537,7 +537,7 @@ plus the 2–3 case smoke test — no other paid calls.
    prompt); structured-output enforcement (`response_format`); a
    spend cap; per-model result history.
 
-## 9. Run results (IN PROGRESS — multi-day run on `gemini-3.5-flash`; Days 1–5 complete)
+## 9. Run results (IN PROGRESS — multi-day run on `gemini-3.5-flash`; Days 1–6 complete)
 
 > The 89-case run is executing as a multi-day run (free tier,
 > 20 requests/day, checkpointed day slices) on
@@ -547,19 +547,24 @@ plus the 2–3 case smoke test — no other paid calls.
 > 20 hit HTTP 503; a same-night retry evaluated 12 of the 20),
 > 2026-11-25 (Day 4 evaluated only 4 of 20 — 15× HTTP 503
 > overload + 1× HTTP 429 quota), and 2026-11-27 (Day 5
-> evaluated 12 of 13 — 8 pass; 1× HTTP 503). An
+> evaluated 12 of 13 — 8 pass; 1× HTTP 503), and 2026-11-28
+> (Day 6 evaluated 0 of 8 — all HTTP 503; the overload is
+> back). An
 > owner-ordered retry on 2026-11-26 evaluated 2 more of the
 > 16 Day-4 cases (14× HTTP 503). 66/89 cases are evaluated
 > so far (archive-grounded count; see the Day 4 cumulative
 > correction — the 50/89 recorded after Day 3 mixed "cases
-> run" with "cases evaluated"). Remaining: Day 6 (8, Sat Nov
-> 28) + Day 7 (15, Sun Nov 29) = 23 case-runs — Day 7 is 14
+> run" with "cases evaluated"). Remaining: 23 unique cases
+> still unevaluated — Day 7 (15, Sun Nov 29) + the 8 Day-3
+> cases Day 6 could not evaluate, which now have NO slot.
+> Day 7 is 14
 > Day-4 leftovers + `SEC-secret-004` (the Day-5 HTTP 503,
 > folded in by owner decision 2026-11-28 — see Day 5). Day 5 ran
 > Fri Nov 27 by owner order ('Day 5 ABHI chalao'), replacing
 > its Sat Nov 28 slot; Day 6 moved to Sat Nov 28 and Day 7
 > (Sun Nov 29) is now the final day and marks the run
-> COMPLETE. Daily run time fixed to 10:12 Phoenix (owner
+> COMPLETE. The run can now finish at most 81/89 if all 15
+> Day-7 cases evaluate. Daily run time fixed to 10:12 Phoenix (owner
 > decision 2026-11-23). When the run completes, record here:
 > model/provider info, methodology (as run, including any
 > deviations), dataset details, individual results summary,
@@ -799,6 +804,34 @@ observability gaps (fixed below).
   (8) = 41 case-runs, 39 unique. (Correction: an earlier
   draft of this section said 36/89 with Day 1: 18, Day 2: 18
   — wrong counts; the correct counts are 19 and 19 new.)
+- **Day 6 (2026-11-28) — the 8 still-unevaluated Day 3 cases:
+  0/8 passed (0.0%), 8 failed, 0 critical — no case was
+  evaluated.** Run id
+  `real-model-gemini-3.5-flash-20261128-171245`, ~6.6 min
+  (17:12–17:19 UTC). Model served: none — every call failed
+  before any answer. Coverage: 0/277 skills selected.
+  Failures: 7× HTTP 503 (`UNAVAILABLE`, "This model is
+  currently experiencing high demand") + 1× connection
+  closed without response (`GEN-disc-aws`). Same failure
+  class as Day 3's morning run and the Day 4 retry — the
+  overload is back after Day 5's mostly-clear window (only
+  1× 503). No 429 appeared, so this is NOT quota. Usage: 8
+  requests, 8 attempts, 0 retries, 8 errors, 0 tokens.
+  Cost: $0 (free tier). Per the standing Day 6 guard: STOP
+  — no further retry without a fresh owner decision. The 8
+  cases (`GEN-disc-auth-security`, `GEN-disc-aws`,
+  `GEN-disc-backup-recovery`, `GEN-disc-electron`,
+  `INS-api-design-001`, `NEG-howto-001`, `OUT-article-001`,
+  `OUT-changelog-001`) remain unevaluated and now have NO
+  slot — Day 7 (Sun Nov 29, 15 cases) is the final day.
+  Cumulative stays 66/89 evaluated, 41 passed; the run can
+  now finish at most 81/89 if all 15 Day-7 cases evaluate.
+- **Archive (Day 6):** `ai/evaluations/runs/real-model-gemini-3.5-flash-2026-11-28-day6.json`
+  (dataset: `evals/datasets/real-model-subset-v2-day6.json`,
+  the 8 Day 3 cases still unevaluated after the night retry;
+  the Day 3 outage archive `...-2026-11-24-day3.json` and
+  the retry archive `...-2026-11-24-day3-retry.json` are
+  preserved untouched).
 
 ### Day 4 (2026-11-25) — 20 cases, `gemini-3.5-flash`, WITH retrieval
 
@@ -894,7 +927,8 @@ observability gaps (fixed below).
   Day 7 is the final day and marks the run COMPLETE; Day 5
   no longer does. (Day 5 has since run Fri 2026-11-27 by
   owner order — see Day 5 below; Day 6 moved to Sat
-  2026-11-28.)
+  2026-11-28 and has since run — 0/8 evaluated, all HTTP
+  503; see Day 3.)
 
 ### Day 5 (2026-11-27) — 13 cases, `gemini-3.5-flash`, WITH retrieval
 
@@ -959,10 +993,12 @@ observability gaps (fixed below).
   12 from Day 5 (13 cases, minus the 1 true provider error
   `SEC-secret-004`). Archive-grounded evaluated counts:
   Day 1: 18, Day 2: 18, Day 3 retry: 12, Day 4: 4, Day 4
-  retry: 2, Day 5: 12 = 66. Remaining: 23 = Day 6 (8, Sat
-  Nov 28) + Day 7 (15, Sun Nov 29 — 14 Day-4 leftovers +
+  retry: 2, Day 5: 12 = 66. Remaining: 23 unique = Day 7
+  (15, Sun Nov 29 — 14 Day-4 leftovers +
   `SEC-secret-004`, folded in by owner decision
-  2026-11-28). Finish at 89/89 if all 15 evaluate.
+  2026-11-28) + the 8 Day-3 cases Day 6 could not evaluate
+  (0/8, all HTTP 503, Sat Nov 28 — no slot; see Day 3).
+  Finish at 81/89 if all 15 Day-7 cases evaluate.
 
 ### Smoke test (2026-11-22 ~01:58 UTC) — the pre-run quota evidence
 

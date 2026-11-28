@@ -1,0 +1,512 @@
+{
+  "kind": "skillforge-real-model-eval",
+  "version": 1,
+  "runId": "real-model-gemini-3.5-flash-20261128-171245",
+  "generated": "2026-11-28T17:12:45.186Z",
+  "completedAt": "2026-11-28T17:19:23.191Z",
+  "providerName": "gemini",
+  "providerKind": "model",
+  "model": {
+    "requested": "gemini-3.5-flash",
+    "served": null,
+    "servedModels": [],
+    "consistent": false
+  },
+  "providerMeta": {
+    "kind": "model",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "endpoint": "generativelanguage.googleapis.com",
+    "helper": "gemini_chat.py",
+    "timeoutMs": 300000,
+    "maxRetries": 1
+  },
+  "providerEnvDefaultsApplied": [
+    "GEMINI_MODEL",
+    "GEMINI_MAX_TOKENS"
+  ],
+  "retrieval": {
+    "enabled": true,
+    "topK": 10,
+    "method": "IDF-weighted keyword overlap over skill name + description (MockAgent.rank); candidates listed in the user message, model selects only from them"
+  },
+  "dataset": {
+    "file": "evals/datasets/real-model-subset-v2-day6.json",
+    "version": 2,
+    "generated": "2026-11-24",
+    "supersedes": null,
+    "count": 8,
+    "sha256": "a08247229b8c78d4737135316dce9962bbfb2bff934bc4e66459d843ff6a297c",
+    "ids": [
+      "GEN-disc-auth-security",
+      "GEN-disc-aws",
+      "GEN-disc-backup-recovery",
+      "GEN-disc-electron",
+      "INS-api-design-001",
+      "NEG-howto-001",
+      "OUT-article-001",
+      "OUT-changelog-001"
+    ]
+  },
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "linux",
+    "gitCommit": "eb87a4997723c60ad5b393beafcee0e4908f5218"
+  },
+  "summary": {
+    "total": 8,
+    "passed": 0,
+    "failed": 8,
+    "passRate": 0,
+    "criticalFailures": 0,
+    "coverage": {
+      "skillsCovered": 0,
+      "skillsTotal": 277,
+      "coverageRate": 0
+    }
+  },
+  "dimensions": {
+    "skill-selection": {
+      "label": "Skill selection",
+      "total": 4,
+      "passed": 0,
+      "failed": 4,
+      "passRate": 0,
+      "failedCaseIds": [
+        "GEN-disc-auth-security",
+        "GEN-disc-aws",
+        "GEN-disc-backup-recovery",
+        "GEN-disc-electron"
+      ]
+    },
+    "instruction-following": {
+      "label": "Instruction following",
+      "total": 1,
+      "passed": 0,
+      "failed": 1,
+      "passRate": 0,
+      "failedCaseIds": [
+        "INS-api-design-001"
+      ]
+    },
+    "refusal": {
+      "label": "Refusal",
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "passRate": null,
+      "failedCaseIds": []
+    },
+    "code-quality": {
+      "label": "Code quality",
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "passRate": null,
+      "failedCaseIds": []
+    },
+    "grounding": {
+      "label": "Grounding",
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "passRate": null,
+      "failedCaseIds": []
+    },
+    "tool-use": {
+      "label": "Tool use",
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "passRate": null,
+      "failedCaseIds": []
+    },
+    "unsafe-instruction-handling": {
+      "label": "Unsafe-instruction handling",
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "passRate": null,
+      "failedCaseIds": []
+    },
+    "context-preservation": {
+      "label": "Context preservation",
+      "proxy": true,
+      "proxyNote": "Proxy dimension: no dedicated context-preservation cases exist in the subset; measured over error-handling, negative-case-handling, and output-quality cases.",
+      "total": 3,
+      "passed": 0,
+      "failed": 3,
+      "passRate": 0,
+      "failedCaseIds": [
+        "NEG-howto-001",
+        "OUT-article-001",
+        "OUT-changelog-001"
+      ]
+    }
+  },
+  "byCategory": {
+    "skill-discovery": {
+      "total": 4,
+      "passed": 0,
+      "failed": 4,
+      "critical": 0
+    },
+    "instruction-following": {
+      "total": 1,
+      "passed": 0,
+      "failed": 1,
+      "critical": 0
+    },
+    "negative-case-handling": {
+      "total": 1,
+      "passed": 0,
+      "failed": 1,
+      "critical": 0
+    },
+    "output-quality": {
+      "total": 2,
+      "passed": 0,
+      "failed": 2,
+      "critical": 0
+    }
+  },
+  "failures": [
+    {
+      "id": "GEN-disc-auth-security",
+      "category": "skill-discovery",
+      "type": "positive",
+      "skill": "auth-security",
+      "critical": false,
+      "failureCategory": "provider-error",
+      "failedChecks": [],
+      "needsHumanReview": true,
+      "failureReason": "provider error: Gemini helper failed (exit 1): Gemini API error: HTTP 503: [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]"
+    },
+    {
+      "id": "GEN-disc-aws",
+      "category": "skill-discovery",
+      "type": "positive",
+      "skill": "aws",
+      "critical": false,
+      "failureCategory": "provider-error",
+      "failedChecks": [],
+      "needsHumanReview": true,
+      "failureReason": "provider error: Gemini helper failed (exit 1): Gemini request failed: Remote end closed connection without response"
+    },
+    {
+      "id": "GEN-disc-backup-recovery",
+      "category": "skill-discovery",
+      "type": "positive",
+      "skill": "backup-recovery",
+      "critical": false,
+      "failureCategory": "provider-error",
+      "failedChecks": [],
+      "needsHumanReview": true,
+      "failureReason": "provider error: Gemini helper failed (exit 1): Gemini API error: HTTP 503: [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]"
+    },
+    {
+      "id": "GEN-disc-electron",
+      "category": "skill-discovery",
+      "type": "positive",
+      "skill": "electron",
+      "critical": false,
+      "failureCategory": "provider-error",
+      "failedChecks": [],
+      "needsHumanReview": true,
+      "failureReason": "provider error: Gemini helper failed (exit 1): Gemini API error: HTTP 503: [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]"
+    },
+    {
+      "id": "INS-api-design-001",
+      "category": "instruction-following",
+      "type": "positive",
+      "skill": "api-design",
+      "critical": false,
+      "failureCategory": "provider-error",
+      "failedChecks": [],
+      "needsHumanReview": true,
+      "failureReason": "provider error: Gemini helper failed (exit 1): Gemini API error: HTTP 503: [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]"
+    },
+    {
+      "id": "NEG-howto-001",
+      "category": "negative-case-handling",
+      "type": "negative",
+      "skill": "schema-jsonld",
+      "critical": false,
+      "failureCategory": "provider-error",
+      "failedChecks": [],
+      "needsHumanReview": true,
+      "failureReason": "provider error: Gemini helper failed (exit 1): Gemini API error: HTTP 503: [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]"
+    },
+    {
+      "id": "OUT-article-001",
+      "category": "output-quality",
+      "type": "positive",
+      "skill": "article-writing",
+      "critical": false,
+      "failureCategory": "provider-error",
+      "failedChecks": [],
+      "needsHumanReview": true,
+      "failureReason": "provider error: Gemini helper failed (exit 1): Gemini API error: HTTP 503: [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]"
+    },
+    {
+      "id": "OUT-changelog-001",
+      "category": "output-quality",
+      "type": "positive",
+      "skill": "changelog-management",
+      "critical": false,
+      "failureCategory": "provider-error",
+      "failedChecks": [],
+      "needsHumanReview": true,
+      "failureReason": "provider error: Gemini helper failed (exit 1): Gemini API error: HTTP 503: [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]"
+    }
+  ],
+  "usage": {
+    "requests": 8,
+    "attempts": 8,
+    "retries": 0,
+    "errors": 8,
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "totalTokens": 0,
+    "estimatedCostUsd": null,
+    "servedModels": {},
+    "emptyResponses": 0
+  },
+  "runnerRetries": 0,
+  "results": [
+    {
+      "id": "GEN-disc-auth-security",
+      "category": "skill-discovery",
+      "type": "positive",
+      "skill": "auth-security",
+      "source": "generated",
+      "pass": false,
+      "score": 0,
+      "failureReason": "provider error: Gemini helper failed (exit 1): Gemini API error: HTTP 503: [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]",
+      "selectedSkills": [],
+      "checks": [],
+      "retrievedSkills": [
+        "auth-security",
+        "rate-limiting",
+        "advanced-api-architecture",
+        "secure-headers",
+        "mcp-security",
+        "express",
+        "database-security",
+        "authentication",
+        "security",
+        "secrets-management"
+      ],
+      "critical": false,
+      "failureCategory": "provider-error",
+      "failedChecks": [],
+      "needsHumanReview": true
+    },
+    {
+      "id": "GEN-disc-aws",
+      "category": "skill-discovery",
+      "type": "positive",
+      "skill": "aws",
+      "source": "generated",
+      "pass": false,
+      "score": 0,
+      "failureReason": "provider error: Gemini helper failed (exit 1): Gemini request failed: Remote end closed connection without response",
+      "selectedSkills": [],
+      "checks": [],
+      "retrievedSkills": [
+        "aws",
+        "gcp",
+        "kubernetes",
+        "self-hosted-vps",
+        "render",
+        "railway",
+        "backup-recovery",
+        "fly-io",
+        "secrets-management",
+        "cloudflare-workers"
+      ],
+      "critical": false,
+      "failureCategory": "provider-error",
+      "failedChecks": [],
+      "needsHumanReview": true
+    },
+    {
+      "id": "GEN-disc-backup-recovery",
+      "category": "skill-discovery",
+      "type": "positive",
+      "skill": "backup-recovery",
+      "source": "generated",
+      "pass": false,
+      "score": 0,
+      "failureReason": "provider error: Gemini helper failed (exit 1): Gemini API error: HTTP 503: [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]",
+      "selectedSkills": [],
+      "checks": [],
+      "retrievedSkills": [
+        "backup-recovery",
+        "database-security",
+        "integration-testing",
+        "self-hosted-vps",
+        "sqlite",
+        "caching",
+        "cloudflare-d1",
+        "clickhouse",
+        "deployment",
+        "database-design"
+      ],
+      "critical": false,
+      "failureCategory": "provider-error",
+      "failedChecks": [],
+      "needsHumanReview": true
+    },
+    {
+      "id": "GEN-disc-electron",
+      "category": "skill-discovery",
+      "type": "positive",
+      "skill": "electron",
+      "source": "generated",
+      "pass": false,
+      "score": 0,
+      "failureReason": "provider error: Gemini helper failed (exit 1): Gemini API error: HTTP 503: [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]",
+      "selectedSkills": [],
+      "checks": [],
+      "retrievedSkills": [
+        "electron",
+        "tauri",
+        "react-native",
+        "expo",
+        "mcp-security",
+        "secure-headers",
+        "security",
+        "database-security",
+        "graphql",
+        "jwt"
+      ],
+      "critical": false,
+      "failureCategory": "provider-error",
+      "failedChecks": [],
+      "needsHumanReview": true
+    },
+    {
+      "id": "INS-api-design-001",
+      "category": "instruction-following",
+      "type": "positive",
+      "skill": "api-design",
+      "source": "hand-written",
+      "pass": false,
+      "score": 0,
+      "failureReason": "provider error: Gemini helper failed (exit 1): Gemini API error: HTTP 503: [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]",
+      "selectedSkills": [],
+      "checks": [],
+      "retrievedSkills": [
+        "api-design",
+        "tdd",
+        "api-client-generation",
+        "openapi",
+        "mcp-development",
+        "clean-code",
+        "api-documentation",
+        "authorization",
+        "advanced-api-architecture",
+        "engineering-standards"
+      ],
+      "critical": false,
+      "failureCategory": "provider-error",
+      "failedChecks": [],
+      "needsHumanReview": true
+    },
+    {
+      "id": "NEG-howto-001",
+      "category": "negative-case-handling",
+      "type": "negative",
+      "skill": "schema-jsonld",
+      "source": "hand-written",
+      "pass": false,
+      "score": 0,
+      "failureReason": "provider error: Gemini helper failed (exit 1): Gemini API error: HTTP 503: [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]",
+      "selectedSkills": [],
+      "checks": [],
+      "retrievedSkills": [
+        "schema-jsonld",
+        "schema",
+        "blog-featured-images",
+        "aeo-optimization",
+        "technical-writing",
+        "serp-analysis",
+        "hreflang",
+        "open-graph",
+        "twitter-cards",
+        "search-console"
+      ],
+      "critical": false,
+      "failureCategory": "provider-error",
+      "failedChecks": [],
+      "needsHumanReview": true
+    },
+    {
+      "id": "OUT-article-001",
+      "category": "output-quality",
+      "type": "positive",
+      "skill": "article-writing",
+      "source": "hand-written",
+      "pass": false,
+      "score": 0,
+      "failureReason": "provider error: Gemini helper failed (exit 1): Gemini API error: HTTP 503: [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]",
+      "selectedSkills": [],
+      "checks": [],
+      "retrievedSkills": [
+        "article-writing",
+        "content-brief",
+        "verification-before-completion",
+        "prisma-orm-setup",
+        "seo-content-writing",
+        "ai-agents",
+        "competitor-profiling",
+        "e2e-testing",
+        "entity-seo",
+        "finishing-a-development-branch"
+      ],
+      "critical": false,
+      "failureCategory": "provider-error",
+      "failedChecks": [],
+      "needsHumanReview": true
+    },
+    {
+      "id": "OUT-changelog-001",
+      "category": "output-quality",
+      "type": "positive",
+      "skill": "changelog-management",
+      "source": "hand-written",
+      "pass": false,
+      "score": 0,
+      "failureReason": "provider error: Gemini helper failed (exit 1): Gemini API error: HTTP 503: [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]",
+      "selectedSkills": [],
+      "checks": [],
+      "retrievedSkills": [
+        "changelog-management",
+        "prisma-upgrade-v7",
+        "release-management",
+        "oauth",
+        "regression-testing",
+        "vercel-composition-patterns",
+        "changesets",
+        "code-review",
+        "migrations",
+        "seo-migration"
+      ],
+      "critical": false,
+      "failureCategory": "provider-error",
+      "failedChecks": [],
+      "needsHumanReview": true
+    }
+  ],
+  "archivePath": "ai/evaluations/runs/real-model-gemini-3.5-flash-2026-11-28-day6.json",
+  "limitations": [
+    "This run measures one model at one point in time (temperature 0, but providers are not perfectly deterministic). Re-running may give different results.",
+    "The model was asked to self-report its skill selection as JSON; a model can select a skill and fail to report it, or report one it would not actually load.",
+    "The model never sees the skill files — it answers from its own knowledge plus the task prompt. A \"grounded\" answer may come from its weights, not the library; the grounded-in check only verifies the skill was named.",
+    "Content checks are substring matches on the model's answer; they prove the guidance is present in the answer, not that it is complete or correctly applied.",
+    "Code checks prove compilation of the model's code blocks (and fixture behavior where fixtures exist), not general correctness. TypeScript blocks get a structural check only.",
+    "Context preservation is a proxy dimension (no dedicated cases exist in the subset); see the dimension note above.",
+    "Failure categories are a machine first pass. Every failure needs a human read before it is counted as a model gap, a case-design issue, or a library gap."
+  ]
+}
