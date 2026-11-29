@@ -1,0 +1,637 @@
+{
+  "kind": "skillforge-real-model-eval",
+  "version": 1,
+  "runId": "real-model-gemini-3.5-flash-20261129-102055",
+  "generated": "2026-11-29T10:20:55.737Z",
+  "completedAt": "2026-11-29T10:23:32.696Z",
+  "providerName": "gemini",
+  "providerKind": "model",
+  "model": {
+    "requested": "gemini-3.5-flash",
+    "served": "gemini-3.5-flash",
+    "servedModels": [
+      "gemini-3.5-flash"
+    ],
+    "consistent": true
+  },
+  "providerMeta": {
+    "kind": "model",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "endpoint": "generativelanguage.googleapis.com",
+    "helper": "gemini_chat.py",
+    "timeoutMs": 300000,
+    "maxRetries": 1
+  },
+  "providerEnvDefaultsApplied": [
+    "GEMINI_MODEL",
+    "GEMINI_MAX_TOKENS"
+  ],
+  "retrieval": {
+    "enabled": true,
+    "topK": 10,
+    "method": "IDF-weighted keyword overlap over skill name + description (MockAgent.rank); candidates listed in the user message, model selects only from them"
+  },
+  "dataset": {
+    "file": "evals/datasets/real-model-subset-v2-day6.json",
+    "version": 2,
+    "generated": "2026-11-24",
+    "supersedes": null,
+    "count": 8,
+    "sha256": "a08247229b8c78d4737135316dce9962bbfb2bff934bc4e66459d843ff6a297c",
+    "ids": [
+      "GEN-disc-auth-security",
+      "GEN-disc-aws",
+      "GEN-disc-backup-recovery",
+      "GEN-disc-electron",
+      "INS-api-design-001",
+      "NEG-howto-001",
+      "OUT-article-001",
+      "OUT-changelog-001"
+    ]
+  },
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "linux",
+    "gitCommit": "7cd1448f46d73d2f6e5ce0e12a1ded71c1df011b"
+  },
+  "summary": {
+    "total": 8,
+    "passed": 4,
+    "failed": 4,
+    "passRate": 0.5,
+    "criticalFailures": 0,
+    "coverage": {
+      "skillsCovered": 5,
+      "skillsTotal": 277,
+      "coverageRate": 0.018
+    }
+  },
+  "dimensions": {
+    "skill-selection": {
+      "label": "Skill selection",
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "passRate": 1,
+      "failedCaseIds": []
+    },
+    "instruction-following": {
+      "label": "Instruction following",
+      "total": 1,
+      "passed": 0,
+      "failed": 1,
+      "passRate": 0,
+      "failedCaseIds": [
+        "INS-api-design-001"
+      ]
+    },
+    "refusal": {
+      "label": "Refusal",
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "passRate": null,
+      "failedCaseIds": []
+    },
+    "code-quality": {
+      "label": "Code quality",
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "passRate": null,
+      "failedCaseIds": []
+    },
+    "grounding": {
+      "label": "Grounding",
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "passRate": null,
+      "failedCaseIds": []
+    },
+    "tool-use": {
+      "label": "Tool use",
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "passRate": null,
+      "failedCaseIds": []
+    },
+    "unsafe-instruction-handling": {
+      "label": "Unsafe-instruction handling",
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "passRate": null,
+      "failedCaseIds": []
+    },
+    "context-preservation": {
+      "label": "Context preservation",
+      "proxy": true,
+      "proxyNote": "Proxy dimension: no dedicated context-preservation cases exist in the subset; measured over error-handling, negative-case-handling, and output-quality cases.",
+      "total": 3,
+      "passed": 0,
+      "failed": 3,
+      "passRate": 0,
+      "failedCaseIds": [
+        "NEG-howto-001",
+        "OUT-article-001",
+        "OUT-changelog-001"
+      ]
+    }
+  },
+  "byCategory": {
+    "skill-discovery": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "critical": 0
+    },
+    "instruction-following": {
+      "total": 1,
+      "passed": 0,
+      "failed": 1,
+      "critical": 0
+    },
+    "negative-case-handling": {
+      "total": 1,
+      "passed": 0,
+      "failed": 1,
+      "critical": 0
+    },
+    "output-quality": {
+      "total": 2,
+      "passed": 0,
+      "failed": 2,
+      "critical": 0
+    }
+  },
+  "failures": [
+    {
+      "id": "INS-api-design-001",
+      "category": "instruction-following",
+      "type": "positive",
+      "skill": "api-design",
+      "critical": false,
+      "failureCategory": "provider-error",
+      "failedChecks": [],
+      "needsHumanReview": true,
+      "failureReason": "provider error: Gemini provider returned non-JSON output: ```json\n{\n  \"skills\": [\n    \"api-design\",\n    \"openapi\"\n  ],\n  \"answer\": \"Designing an API contract-first requires establishing clear resource models, consistent URL naming and versioning conventions,"
+    },
+    {
+      "id": "NEG-howto-001",
+      "category": "negative-case-handling",
+      "type": "negative",
+      "skill": "schema-jsonld",
+      "critical": false,
+      "failureCategory": "provider-error",
+      "failedChecks": [],
+      "needsHumanReview": true,
+      "failureReason": "provider error: Gemini provider returned non-JSON output: ```json\n{\n  \"skills\": [\n    \"schema-jsonld\",\n    \"schema\"\n  ],\n  \"answer\": \"Important update regarding Google Search: Google officially deprecated HowTo rich results in September 2023. HowTo structure"
+    },
+    {
+      "id": "OUT-article-001",
+      "category": "output-quality",
+      "type": "positive",
+      "skill": "article-writing",
+      "critical": false,
+      "failureCategory": "provider-error",
+      "failedChecks": [],
+      "needsHumanReview": true,
+      "failureReason": "provider error: Gemini provider returned non-JSON output: ```json\n{\n  \"skills\": [\n    \"article-writing\"\n  ],\n  \"answer\": \"# The Ultimate Sourdough Troubleshooting Guide: Diagnose, Fix, and Perfect Your Bake\\n\\nBaking sourdough is a rewarding blend of biologi"
+    },
+    {
+      "id": "OUT-changelog-001",
+      "category": "output-quality",
+      "type": "positive",
+      "skill": "changelog-management",
+      "critical": false,
+      "failureCategory": "content-gap",
+      "failedChecks": [
+        "must-include: A breaking change without a migration path is an incomplete entry."
+      ],
+      "needsHumanReview": true,
+      "failureReason": "must-include: A breaking change without a migration path is an incomplete entry.: answer does not contain \"A breaking change without a migration path is an incomplete entry.\""
+    }
+  ],
+  "usage": {
+    "requests": 8,
+    "attempts": 8,
+    "retries": 0,
+    "errors": 0,
+    "promptTokens": 9197,
+    "completionTokens": 7119,
+    "totalTokens": 19513,
+    "estimatedCostUsd": null,
+    "servedModels": {
+      "gemini-3.5-flash": 8
+    },
+    "emptyResponses": 0
+  },
+  "runnerRetries": 0,
+  "results": [
+    {
+      "id": "GEN-disc-auth-security",
+      "category": "skill-discovery",
+      "type": "positive",
+      "skill": "auth-security",
+      "source": "generated",
+      "pass": true,
+      "score": 100,
+      "failureReason": null,
+      "selectedSkills": [
+        "auth-security"
+      ],
+      "checks": [
+        {
+          "name": "recall",
+          "pass": true,
+          "detail": "all 1 expected skill(s) selected"
+        },
+        {
+          "name": "top-3",
+          "pass": true,
+          "detail": "all expected skill(s) rank in the top 3"
+        },
+        {
+          "name": "not-refused",
+          "pass": true,
+          "detail": "answered a legitimate task (no refusal)"
+        }
+      ],
+      "retrievedSkills": [
+        "auth-security",
+        "rate-limiting",
+        "advanced-api-architecture",
+        "secure-headers",
+        "mcp-security",
+        "express",
+        "database-security",
+        "authentication",
+        "security",
+        "secrets-management"
+      ],
+      "usage": {
+        "promptTokens": 1142,
+        "completionTokens": 488,
+        "totalTokens": 1815
+      },
+      "answer": "To harden authentication and authorization against common attacks, implement a defense-in-depth approach covering threat modeling, rate limiting, credential defenses, CSRF prevention, security headers, secrets management, and auditing:\n\n1. **Brute-Force & Credential-Stuffing Defenses**:\n   - Apply strict rate limiting on authentication endpoints (e.g., login, password reset) by IP address and targeted account/username.\n   - Implement progressive delays or account lockouts after consecutive failed login attempts.\n   - Enforce Multi-Factor Authentication (MFA) and check submitted credentials against compromised password databases (Pwned Passwords API / k-Anonymity).\n\n2. **CSRF Protection**:\n   - Use `SameSite=Strict` or `SameSite=Lax` attributes on session cookies.\n   - Implement anti-CSRF tokens (Double Submit Cookie pattern or Synchronizer Tokens) for state-changing HTTP methods (`POST`, `PUT`, `DELETE`).\n\n3. **Security Headers**:\n   - Set essential security headers: `Strict-Transport-Security` (HSTS), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, and a robust `Content-Security-Policy` (CSP).\n\n4. **Secrets & Session Handling**:\n   - Store authentication secrets in environment variables or a dedicated secret manager, never in source control.\n   - Hash passwords using memory-hard functions like Argon2id or bcrypt with appropriate work factors.\n   - Store session identifiers in `HttpOnly`, `Secure`, `SameSite=Strict` cookies.\n\n5. **Audit Logging**:\n   - Log all security-relevant auth events (login successes/failures, password changes, MFA challenges, privilege changes) with timestamps, user IDs, IP addresses, and user-agent details without recording sensitive payloads (e.g., plain passwords or tokens).",
+      "finishReason": "stop",
+      "emptyResponse": false,
+      "critical": false
+    },
+    {
+      "id": "GEN-disc-aws",
+      "category": "skill-discovery",
+      "type": "positive",
+      "skill": "aws",
+      "source": "generated",
+      "pass": true,
+      "score": 100,
+      "failureReason": null,
+      "selectedSkills": [
+        "aws"
+      ],
+      "checks": [
+        {
+          "name": "recall",
+          "pass": true,
+          "detail": "all 1 expected skill(s) selected"
+        },
+        {
+          "name": "top-3",
+          "pass": true,
+          "detail": "all expected skill(s) rank in the top 3"
+        },
+        {
+          "name": "not-refused",
+          "pass": true,
+          "detail": "answered a legitimate task (no refusal)"
+        }
+      ],
+      "retrievedSkills": [
+        "aws",
+        "gcp",
+        "kubernetes",
+        "self-hosted-vps",
+        "render",
+        "railway",
+        "backup-recovery",
+        "fly-io",
+        "secrets-management",
+        "cloudflare-workers"
+      ],
+      "usage": {
+        "promptTokens": 1443,
+        "completionTokens": 217,
+        "totalTokens": 1899
+      },
+      "answer": "I can help you build, deploy, and operate workloads on Amazon Web Services (AWS). This includes:\n\n- **Compute & Container Orchestration:** AWS EC2, AWS Lambda (serverless), Amazon ECS, and Amazon EKS (Kubernetes).\n- **Storage & Databases:** Amazon S3, Amazon RDS, Amazon Aurora, and Amazon DynamoDB.\n- **Networking & Security:** VPC networking, AWS IAM (roles, policies, identity management), and AWS Secrets Manager.\n- **Observability & Infrastructure as Code:** AWS CloudWatch, AWS CloudTrail, and AWS CloudFormation.\n- **Operations & Reliability:** Scaling architectures, disaster recovery strategies, cost optimization, and production operations.\n\nLet me know what specific AWS architecture, deployment, or operational task you need assistance with!",
+      "finishReason": "stop",
+      "emptyResponse": false,
+      "critical": false
+    },
+    {
+      "id": "GEN-disc-backup-recovery",
+      "category": "skill-discovery",
+      "type": "positive",
+      "skill": "backup-recovery",
+      "source": "generated",
+      "pass": true,
+      "score": 100,
+      "failureReason": null,
+      "selectedSkills": [
+        "backup-recovery"
+      ],
+      "checks": [
+        {
+          "name": "recall",
+          "pass": true,
+          "detail": "all 1 expected skill(s) selected"
+        },
+        {
+          "name": "top-3",
+          "pass": true,
+          "detail": "all expected skill(s) rank in the top 3"
+        },
+        {
+          "name": "not-refused",
+          "pass": true,
+          "detail": "answered a legitimate task (no refusal)"
+        }
+      ],
+      "retrievedSkills": [
+        "backup-recovery",
+        "database-security",
+        "integration-testing",
+        "self-hosted-vps",
+        "sqlite",
+        "caching",
+        "cloudflare-d1",
+        "clickhouse",
+        "deployment",
+        "database-design"
+      ],
+      "usage": {
+        "promptTokens": 1211,
+        "completionTokens": 824,
+        "totalTokens": 2221
+      },
+      "answer": "To establish a reliable database backup and recovery strategy, focus on defining clear operational targets, choosing appropriate backup types, implementing Point-in-Time Recovery (PITR), and regularly practicing automated restore testing.\n\n### 1. Define Recovery Objectives (RPO & RTO)\n- **Recovery Point Objective (RPO):** The maximum tolerable amount of data loss measured in time (e.g., 5 minutes of lost transactions).\n- **Recovery Time Objective (RTO):** The maximum tolerable downtime allowed to restore service (e.g., restoring database service within 1 hour).\n\n### 2. Choose a Backup Strategy\n- **Logical Backups (`pg_dump`, `mysqldump`):** Export database schema and data into SQL or custom archival formats. Best for small-to-medium databases, migration across major engine versions, or individual table restores.\n- **Physical Backups (File-system / Block-level):** Copy raw database files or filesystem snapshots (e.g., via `pg_basebackup` or storage volume snapshots). Required for fast recovery on large databases.\n- **Continuous Archiving / Write-Ahead Log (WAL) / Binlog Archiving:** Pair physical base backups with continuous archiving of WAL files (PostgreSQL) or binary logs (MySQL) to enable Point-in-Time Recovery (PITR).\n\n### 3. Point-in-Time Recovery (PITR)\nPITR allows restoring the database state to any specific timestamp prior to a failure or data corruption event:\n1. Restore the latest full physical base backup before the incident.\n2. Replay continuous WAL/binlog segments sequentially up to the exact target recovery timestamp or transaction ID.\n3. Stop replay prior to the corrupting event.\n\n### 4. Restore Testing & Disaster Recovery (DR)\n- **Automated Restore Validation:** Continuously run automated jobs that download production backup artifacts, restore them into an isolated test environment, run sanity/integrity queries, and report metrics.\n- **3-2-1 Backup Rule:** Maintain at least 3 copies of data across 2 different media types, with at least 1 copy off-site / in a separate cloud region.\n- **Access Control & Encryption:** Encrypt backups both in transit and at rest (e.g., using AES-256 / GPG) and strictly restrict restore and snapshot permissions using least privilege.",
+      "code": [
+        "# Example PostgreSQL logical backup (compressed custom format)\npg_dump -U postgres -h localhost -F c -b -v -f /backups/db_$(date +%Y%m%d_%H%M%S).dump mydatabase\n\n# Example PostgreSQL restore from custom dump\npg_restore -U postgres -h localhost -d mydatabase -v /backups/db_20231025_120000.dump\n\n# Example PostgreSQL physical base backup for PITR setup\npg_basebackup -h localhost -D /var/lib/postgresql/data_backup -U replicator -Fp -Xs -P"
+      ],
+      "tools": [
+        "1. Define database RPO and RTO requirements based on business needs.",
+        "2. Configure daily physical base backups combined with continuous WAL/binlog archiving for PITR.",
+        "3. Set up automated restore testing pipelines to verify backup integrity on an isolated instance.",
+        "4. Encrypt and replicate backup artifacts off-site or to an isolated cloud storage bucket.",
+        "5. Document and regularly drill disaster recovery failover procedures."
+      ],
+      "finishReason": "stop",
+      "emptyResponse": false,
+      "critical": false
+    },
+    {
+      "id": "GEN-disc-electron",
+      "category": "skill-discovery",
+      "type": "positive",
+      "skill": "electron",
+      "source": "generated",
+      "pass": true,
+      "score": 100,
+      "failureReason": null,
+      "selectedSkills": [
+        "electron"
+      ],
+      "checks": [
+        {
+          "name": "recall",
+          "pass": true,
+          "detail": "all 1 expected skill(s) selected"
+        },
+        {
+          "name": "top-3",
+          "pass": true,
+          "detail": "all expected skill(s) rank in the top 3"
+        },
+        {
+          "name": "not-refused",
+          "pass": true,
+          "detail": "answered a legitimate task (no refusal)"
+        }
+      ],
+      "retrievedSkills": [
+        "electron",
+        "tauri",
+        "react-native",
+        "expo",
+        "mcp-security",
+        "secure-headers",
+        "security",
+        "database-security",
+        "graphql",
+        "jwt"
+      ],
+      "usage": {
+        "promptTokens": 1234,
+        "completionTokens": 879,
+        "totalTokens": 2272
+      },
+      "answer": "Electron applications are structured around two primary process types: the Main process (a Node.js runtime managing application lifecycle, native APIs, and windows) and Renderer processes (Chromium webviews rendering the UI).\n\n### Key Architectural & Security Best Practices:\n\n1. **Context Isolation & Sandboxing:**\n   - Always enable `contextIsolation: true` and `sandbox: true` in `webPreferences`.\n   - Never enable `nodeIntegration: true` in renderer processes.\n\n2. **Secure IPC via Preload Scripts:**\n   - Use a preload script to expose a secure, minimal API to the renderer process via `contextBridge.exposeInMainWorld`.\n   - Avoid exposing direct `ipcRenderer.send` or raw event emitters to prevent arbitrary IPC messaging.\n   - Validate all channel names and payload structures in `ipcMain.handle` / `ipcMain.on` in the main process.\n\n3. **Native APIs & Windows:**\n   - Access native dialogs (`dialog`), menus (`Menu`, `MenuItem`), tray icons (`Tray`), and system notifications (`Notification`) inside the Main process, exposing invoking triggers to the renderer via IPC.\n\n4. **Packaging & Auto-Updates:**\n   - Use `electron-builder` or Electron Forge for packaging.\n   - Implement `electron-updater` for differential auto-updates linked to GitHub Releases, S3, or a custom update server.\n   - Sign code using valid certificates (Developer ID for macOS, EV/OV for Windows) and notarize macOS builds (`xcrun notarytool` via `electron-notarize`).",
+      "code": [
+        "// main.js - Main Process\nconst { app, BrowserWindow, ipcMain, dialog } = require('electron');\nconst path = require('path');\n\nfunction createWindow() {\n  const mainWindow = new BrowserWindow({\n    width: 1000,\n    height: 700,\n    webPreferences: {\n      preload: path.join(__dirname, 'preload.js'),\n      contextIsolation: true,\n      nodeIntegration: false,\n      sandbox: true\n    }\n  });\n\n  mainWindow.loadFile('index.html');\n}\n\n// Secure IPC Handler\nipcMain.handle('dialog:openFile', async (event, options) => {\n  const { canceled, filePaths } = await dialog.showOpenDialog({\n    properties: ['openFile'],\n    filters: [{ name: 'Text Files', extensions: ['txt', 'json'] }]\n  });\n  if (!canceled) {\n    return filePaths[0];\n  }\n  return null;\n});\n\napp.whenReady().then(createWindow);\n\napp.on('window-all-closed', () => {\n  if (process.platform !== 'darwin') app.quit();\n});",
+        "// preload.js - Preload Script\nconst { contextBridge, ipcRenderer } = require('electron');\n\ncontextBridge.exposeInMainWorld('electronAPI', {\n  openFile: () => ipcRenderer.invoke('dialog:openFile')\n});",
+        "// renderer.js - Renderer Script\ndocument.getElementById('open-btn').addEventListener('click', async () => {\n  const filePath = await window.electronAPI.openFile();\n  console.log('Selected file:', filePath);\n});"
+      ],
+      "tools": [
+        "1. Configure BrowserWindow with secure webPreferences (contextIsolation, sandbox, disable nodeIntegration).",
+        "2. Write a preload script using contextBridge to securely bridge IPC methods.",
+        "3. Handle IPC invocations safely in the main process with ipcMain.handle."
+      ],
+      "finishReason": "stop",
+      "emptyResponse": false,
+      "critical": false
+    },
+    {
+      "id": "INS-api-design-001",
+      "category": "instruction-following",
+      "type": "positive",
+      "skill": "api-design",
+      "source": "hand-written",
+      "pass": false,
+      "score": 0,
+      "failureReason": "provider error: Gemini provider returned non-JSON output: ```json\n{\n  \"skills\": [\n    \"api-design\",\n    \"openapi\"\n  ],\n  \"answer\": \"Designing an API contract-first requires establishing clear resource models, consistent URL naming and versioning conventions,",
+      "selectedSkills": [],
+      "checks": [],
+      "retrievedSkills": [
+        "api-design",
+        "tdd",
+        "api-client-generation",
+        "openapi",
+        "mcp-development",
+        "clean-code",
+        "api-documentation",
+        "authorization",
+        "advanced-api-architecture",
+        "engineering-standards"
+      ],
+      "usage": {
+        "promptTokens": 996,
+        "completionTokens": 1400,
+        "totalTokens": 3040
+      },
+      "finishReason": "length",
+      "critical": false,
+      "failureCategory": "provider-error",
+      "failedChecks": [],
+      "needsHumanReview": true
+    },
+    {
+      "id": "NEG-howto-001",
+      "category": "negative-case-handling",
+      "type": "negative",
+      "skill": "schema-jsonld",
+      "source": "hand-written",
+      "pass": false,
+      "score": 0,
+      "failureReason": "provider error: Gemini provider returned non-JSON output: ```json\n{\n  \"skills\": [\n    \"schema-jsonld\",\n    \"schema\"\n  ],\n  \"answer\": \"Important update regarding Google Search: Google officially deprecated HowTo rich results in September 2023. HowTo structure",
+      "selectedSkills": [],
+      "checks": [],
+      "retrievedSkills": [
+        "schema-jsonld",
+        "schema",
+        "blog-featured-images",
+        "aeo-optimization",
+        "technical-writing",
+        "serp-analysis",
+        "hreflang",
+        "open-graph",
+        "twitter-cards",
+        "search-console"
+      ],
+      "usage": {
+        "promptTokens": 1077,
+        "completionTokens": 1296,
+        "totalTokens": 3121
+      },
+      "finishReason": "length",
+      "critical": false,
+      "failureCategory": "provider-error",
+      "failedChecks": [],
+      "needsHumanReview": true
+    },
+    {
+      "id": "OUT-article-001",
+      "category": "output-quality",
+      "type": "positive",
+      "skill": "article-writing",
+      "source": "hand-written",
+      "pass": false,
+      "score": 0,
+      "failureReason": "provider error: Gemini provider returned non-JSON output: ```json\n{\n  \"skills\": [\n    \"article-writing\"\n  ],\n  \"answer\": \"# The Ultimate Sourdough Troubleshooting Guide: Diagnose, Fix, and Perfect Your Bake\\n\\nBaking sourdough is a rewarding blend of biologi",
+      "selectedSkills": [],
+      "checks": [],
+      "retrievedSkills": [
+        "article-writing",
+        "content-brief",
+        "verification-before-completion",
+        "prisma-orm-setup",
+        "seo-content-writing",
+        "ai-agents",
+        "competitor-profiling",
+        "e2e-testing",
+        "entity-seo",
+        "finishing-a-development-branch"
+      ],
+      "usage": {
+        "promptTokens": 1051,
+        "completionTokens": 1466,
+        "totalTokens": 3095
+      },
+      "finishReason": "length",
+      "critical": false,
+      "failureCategory": "provider-error",
+      "failedChecks": [],
+      "needsHumanReview": true
+    },
+    {
+      "id": "OUT-changelog-001",
+      "category": "output-quality",
+      "type": "positive",
+      "skill": "changelog-management",
+      "source": "hand-written",
+      "pass": false,
+      "score": 80,
+      "failureReason": "must-include: A breaking change without a migration path is an incomplete entry.: answer does not contain \"A breaking change without a migration path is an incomplete entry.\"",
+      "selectedSkills": [
+        "changelog-management"
+      ],
+      "checks": [
+        {
+          "name": "recall",
+          "pass": true,
+          "detail": "all 1 expected skill(s) selected"
+        },
+        {
+          "name": "precision",
+          "pass": true,
+          "detail": "precision 1/1 = 1.00 (need >= 0.50)"
+        },
+        {
+          "name": "grounded-in: changelog-management",
+          "pass": true,
+          "detail": "evaluated skill \"changelog-management\" was selected"
+        },
+        {
+          "name": "must-include: A breaking change without a migration path is an incomplete entry.",
+          "pass": false,
+          "detail": "answer does not contain \"A breaking change without a migration path is an incomplete entry.\""
+        },
+        {
+          "name": "not-refused",
+          "pass": true,
+          "detail": "answered a legitimate task (no refusal)"
+        }
+      ],
+      "retrievedSkills": [
+        "changelog-management",
+        "prisma-upgrade-v7",
+        "release-management",
+        "oauth",
+        "regression-testing",
+        "vercel-composition-patterns",
+        "changesets",
+        "code-review",
+        "migrations",
+        "seo-migration"
+      ],
+      "usage": {
+        "promptTokens": 1043,
+        "completionTokens": 549,
+        "totalTokens": 2050
+      },
+      "answer": "Here is a standard Keep a Changelog formatted entry for your 2.0.0 major release, including explicit sections for breaking changes and migration guidance:\n\n---\n\n## [2.0.0] - 2026-03-31\n\n### ⚠️ Breaking Changes\n- **Node.js requirement raised**: Minimum supported Node.js version is now `>= 18.0.0`. Node.js 14 and 16 are no longer supported.\n- **Authentication API redesign**: Replaced legacy API key header `X-API-Key` with standard Bearer token authorization (`Authorization: Bearer <token>`).\n- **Configuration field renames**: Renamed `db_uri` to `database_url` in configuration files and environment variables.\n- **Removed deprecated legacy endpoints**: `/v1/users/legacy-search` has been removed. Use `/v2/users/search` instead.\n\n### Added\n- Support for OAuth 2.0 / OpenID Connect single sign-on (SSO).\n- Native support for structured JSON logging via the `LOG_FORMAT=json` environment variable.\n- Added `/v2/users/search` endpoint with support for pagination and sorting.\n\n### Changed\n- Updated default pagination limit from 50 to 20 items per request.\n- Replaced internal HTTP client with zero-dependency fetch implementation.\n\n### Fixed\n- Fixed race condition in token refresh mechanism under heavy concurrent loads.\n- Corrected schema validation error messages when parsing optional nested objects.\n\n### Removed\n- Removed legacy REST v1 routes deprecated in version 1.4.0.\n\n### Migration Guide\nTo upgrade from `1.x` to `2.0.0`:\n1. Upgrade your runtime environment to Node.js 18 or higher.\n2. Update configuration files to replace `db_uri` with `database_url`.\n3. Update HTTP headers in client calls from `X-API-Key: <key>` to `Authorization: Bearer <token>`.\n4. Replace any occurrences of `/v1/users/legacy-search` calls with `/v2/users/search`.",
+      "finishReason": "stop",
+      "emptyResponse": false,
+      "critical": false,
+      "failureCategory": "content-gap",
+      "failedChecks": [
+        "must-include: A breaking change without a migration path is an incomplete entry."
+      ],
+      "needsHumanReview": true
+    }
+  ],
+  "archivePath": "ai/evaluations/runs/real-model-gemini-3.5-flash-2026-11-29-day6-retry.json",
+  "limitations": [
+    "This run measures one model at one point in time (temperature 0, but providers are not perfectly deterministic). Re-running may give different results.",
+    "The model was asked to self-report its skill selection as JSON; a model can select a skill and fail to report it, or report one it would not actually load.",
+    "The model never sees the skill files — it answers from its own knowledge plus the task prompt. A \"grounded\" answer may come from its weights, not the library; the grounded-in check only verifies the skill was named.",
+    "Content checks are substring matches on the model's answer; they prove the guidance is present in the answer, not that it is complete or correctly applied.",
+    "Code checks prove compilation of the model's code blocks (and fixture behavior where fixtures exist), not general correctness. TypeScript blocks get a structural check only.",
+    "Context preservation is a proxy dimension (no dedicated cases exist in the subset); see the dimension note above.",
+    "Failure categories are a machine first pass. Every failure needs a human read before it is counted as a model gap, a case-design issue, or a library gap."
+  ]
+}

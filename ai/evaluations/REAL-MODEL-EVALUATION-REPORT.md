@@ -551,20 +551,22 @@ plus the 2–3 case smoke test — no other paid calls.
 > (Day 6 evaluated 0 of 8 — all HTTP 503; the overload is
 > back). An
 > owner-ordered retry on 2026-11-26 evaluated 2 more of the
-> 16 Day-4 cases (14× HTTP 503). 66/89 cases are evaluated
+> 16 Day-4 cases (14× HTTP 503), and an owner-ordered retry
+> on 2026-11-29 evaluated all 8 Day-6 cases (4 pass; 3 format
+> failures, 1 content-gap). 74/89 cases are evaluated
 > so far (archive-grounded count; see the Day 4 cumulative
 > correction — the 50/89 recorded after Day 3 mixed "cases
-> run" with "cases evaluated"). Remaining: 23 unique cases
-> still unevaluated — Day 7 (15, Sun Nov 29) + the 8 Day-3
-> cases Day 6 could not evaluate, which now have NO slot.
-> Day 7 is 14
+> run" with "cases evaluated"). Remaining: 15 unique cases
+> still unevaluated — Day 7 (15, Mon Nov 30). Day 7 is 14
 > Day-4 leftovers + `SEC-secret-004` (the Day-5 HTTP 503,
 > folded in by owner decision 2026-11-28 — see Day 5). Day 5 ran
 > Fri Nov 27 by owner order ('Day 5 ABHI chalao'), replacing
 > its Sat Nov 28 slot; Day 6 moved to Sat Nov 28 and Day 7
-> (Sun Nov 29) is now the final day and marks the run
-> COMPLETE. The run can now finish at most 81/89 if all 15
-> Day-7 cases evaluate. Daily run time fixed to 10:12 Phoenix (owner
+> moved to Mon Nov 30 (the owner-ordered Day 6 retry on Sun
+> Nov 29 took 8 requests, so 8 + 15 = 23 would have exceeded
+> the 20/day quota). Day 7 is now the final day and marks the
+> run COMPLETE. The run finishes at 89/89 if all 15 Day-7
+> cases evaluate. Daily run time fixed to 10:12 Phoenix (owner
 > decision 2026-11-23). When the run completes, record here:
 > model/provider info, methodology (as run, including any
 > deviations), dataset details, individual results summary,
@@ -832,6 +834,37 @@ observability gaps (fixed below).
   the Day 3 outage archive `...-2026-11-24-day3.json` and
   the retry archive `...-2026-11-24-day3-retry.json` are
   preserved untouched).
+- **Day 6 retry (2026-11-29 ~03:20 MST, owner-ordered
+  'again retry kro' — a fresh owner decision satisfying the
+  Day 6 stop guard): 4/8 passed (50.0%), 4 failed, 0
+  critical — all 8 cases were evaluated.** Run id
+  `real-model-gemini-3.5-flash-20261129-102055`, ~2.6 min
+  (10:20–10:23 UTC). Model served: `gemini-3.5-flash`
+  (consistent; 8 calls served). The overload had cleared —
+  no 503 or 429 appeared. Passes: all 4 discovery cases
+  (`GEN-disc-auth-security`, `GEN-disc-aws`,
+  `GEN-disc-backup-recovery`, `GEN-disc-electron`).
+  Failures: 3 format failures (non-JSON replies —
+  `INS-api-design-001`, `NEG-howto-001`,
+  `OUT-article-001`; the model WAS served, so they count as
+  evaluated) + 1 real model failure (`OUT-changelog-001`
+  content-gap — must-include "A breaking change without a
+  migration path is an incomplete entry." missing from the
+  answer). Dimensions: skill selection 4/4 (100.0%);
+  instruction following 0/1 (0.0%); context preservation
+  (proxy) 0/3 (0.0%). The other five dimensions had 0 cases
+  in this slice. Retrieval: expected skill in the top-10
+  candidates for all 8 cases; retrieval caused no failure.
+  Usage: 8 requests, 8 attempts, 0 retries, 0 errors,
+  19,513 tokens (9,197 prompt + 7,119 completion + ~3,197
+  reasoning). Cost: /bin/bash (free tier). Cumulative now 74/89
+  unique evaluated, 45 passed (Day 1: 18, Day 2: 18, Day 3
+  retry: 12, Day 4: 4, Day 4 retry: 2, Day 5: 12, Day 6
+  retry: 8). Remaining: 15 = Day 7 only (Mon Nov 30, final);
+  the run finishes at 89/89 if all 15 Day-7 cases evaluate.
+- **Archive (Day 6 retry):** `ai/evaluations/runs/real-model-gemini-3.5-flash-2026-11-29-day6-retry.json`
+  (same dataset as Day 6; the Day 6 outage archive
+  `...-2026-11-28-day6.json` is preserved untouched).
 
 ### Day 4 (2026-11-25) — 20 cases, `gemini-3.5-flash`, WITH retrieval
 
@@ -999,6 +1032,10 @@ observability gaps (fixed below).
   2026-11-28) + the 8 Day-3 cases Day 6 could not evaluate
   (0/8, all HTTP 503, Sat Nov 28 — no slot; see Day 3).
   Finish at 81/89 if all 15 Day-7 cases evaluate.
+  (Update 2026-11-29: the 8 Day-3 cases were evaluated in the
+  owner-ordered Day 6 retry — 4/8 passed; see Day 3.
+  Cumulative is now 74/89, 45 passed; the run finishes at
+  89/89 if all 15 Day-7 cases evaluate.)
 
 ### Smoke test (2026-11-22 ~01:58 UTC) — the pre-run quota evidence
 
