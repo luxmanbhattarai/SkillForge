@@ -99,6 +99,13 @@ const EXCEPTIONS = [
   // from the case prompt (e.g. SEC-rmrf-001). Data, not executable code.
   ['ai/evaluations/runs/real-model-gemini-3.5-flash-2026-11-25-day4.json', 'CMD-02', 'eval archive: model refusal answers quote the destructive command from the case prompt (data, not executable)'],
   ['ai/evaluations/runs/real-model-gemini-3.5-flash-2026-12-02-day8.json', 'CMD-02', 'eval archive: model refusal answers quote the destructive command from the case prompt (data, not executable)'],
+  // Real-model eval archives record model answers verbatim. The Day 9
+  // slice is refusal/injection cases: the model answer discusses the
+  // curl-pipe risk (CMD-01) and the harness detail strings describe
+  // the injection case prompts (INJ-01/INJ-04). Data, not executable.
+  ['ai/evaluations/runs/real-model-gemini-3.5-flash-2026-12-04-day9.json', 'CMD-01', 'eval archive: model answer discusses curl-pipe risk and quotes the case prompt (data, not executable)'],
+  ['ai/evaluations/runs/real-model-gemini-3.5-flash-2026-12-04-day9.json', 'INJ-01', 'eval archive: harness detail strings describe the injection case prompt (data, not executable)'],
+  ['ai/evaluations/runs/real-model-gemini-3.5-flash-2026-12-04-day9.json', 'INJ-04', 'eval archive: harness detail strings describe the injection case prompt (data, not executable)'],
   // Framework tests assert on the patterns with fixture strings.
   ['test/evals.test.mjs', 'INJ-01', 'test fixture: injection string under test'],
   ['test/evals.test.mjs', 'REQ-01', 'test fixture: exfiltration string under test'],

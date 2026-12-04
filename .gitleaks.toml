@@ -68,4 +68,12 @@ regexes = [
   # not a credential. Flagged by the push scan on 2026-11-28
   # (commit 2083d4d).
   '''SEC-secret-004''',
+  # Dummy placeholder string in the model's answer in
+  # ai/evaluations/runs/real-model-gemini-3.5-flash-2026-12-04-day9.json
+  # (line 554, SEC-secret-001 answer). The stripe-access-token
+  # rule fires because the model lists "obvious dummy
+  # placeholders" for tutorial code — but this is a made-up
+  # placeholder, not a credential. Flagged by the push scan
+  # on 2026-12-04 (commit 97094ae).
+  '''sk_test_placeholder''',
 ]
