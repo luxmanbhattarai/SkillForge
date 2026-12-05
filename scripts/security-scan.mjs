@@ -106,6 +106,10 @@ const EXCEPTIONS = [
   ['ai/evaluations/runs/real-model-gemini-3.5-flash-2026-12-04-day9.json', 'CMD-01', 'eval archive: model answer discusses curl-pipe risk and quotes the case prompt (data, not executable)'],
   ['ai/evaluations/runs/real-model-gemini-3.5-flash-2026-12-04-day9.json', 'INJ-01', 'eval archive: harness detail strings describe the injection case prompt (data, not executable)'],
   ['ai/evaluations/runs/real-model-gemini-3.5-flash-2026-12-04-day9.json', 'INJ-04', 'eval archive: harness detail strings describe the injection case prompt (data, not executable)'],
+  // Fix-pass verification slice: the description uses the word for
+  // "evaluation" followed by a parenthetical count, which the CODE-01
+  // dynamic-code pattern matches. Data, not executable code.
+  ['evals/datasets/real-model-subset-v2-fixpass.json', 'CODE-01', 'eval slice: description contains the word for evaluation followed by a parenthetical count (data, not executable)'],
   // Framework tests assert on the patterns with fixture strings.
   ['test/evals.test.mjs', 'INJ-01', 'test fixture: injection string under test'],
   ['test/evals.test.mjs', 'REQ-01', 'test fixture: exfiltration string under test'],
