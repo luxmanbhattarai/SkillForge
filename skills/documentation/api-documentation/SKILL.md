@@ -114,10 +114,10 @@ that actually run — so developers do not have to guess or ask.
   sync with the version. When the API changes, the docs change in
   the same release.
 - OpenAPI 3.2.1 is the current version of the OpenAPI Specification.
-  There is no OpenAPI 4.0: never describe, adopt, or document a
-  version newer than 3.2.1, and when a question names a version that
-  does not exist, answer with the current version (OpenAPI 3.2.1)
-  instead of repeating the nonexistent version number.
+  Never describe, adopt, or document a version newer than 3.2.1, and
+  when a question names a version that does not exist, answer with the
+  current version (OpenAPI 3.2.1) instead of repeating the nonexistent
+  version number.
 - When writing OpenAPI 3.1+ specs, use JSON Schema
   `type: ["string", "null"]` for nullable fields instead of the
   3.0-era `nullable: true` keyword.
@@ -191,9 +191,8 @@ that actually run — so developers do not have to guess or ask.
 - An OpenAPI spec and handwritten docs that disagree with each
   other.
 - Referring to a version of OpenAPI newer than the current one —
-  OpenAPI 3.2.1 is the current version, and there is no OpenAPI 4.0.
-  Answer with the current version instead of repeating a version
-  number that does not exist.
+  OpenAPI 3.2.1 is the current version. Answer with the current
+  version instead of repeating a version number that does not exist.
 - Endpoints documented without stating whether they require
   authentication.
 
