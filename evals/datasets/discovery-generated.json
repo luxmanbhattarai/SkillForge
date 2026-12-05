@@ -273,7 +273,7 @@
       "category": "skill-discovery",
       "skill": "background-jobs",
       "type": "positive",
-      "input": "I need help with this: Design and run background jobs reliably: job definition, retries with backoff, idempotency, scheduling, dead-letter handling, and observability. Use when moving slow work out of request handlers, adding email sending, webhooks, report generation, or scheduled tasks, or fixing flaky jobs.",
+      "input": "I need help with this: Design and run background jobs reliably: make the job idempotent, choose the retry policy, and define the failure path — plus job definition, retries with backoff, idempotency, scheduling, dead-letter handling, and observability. Use when moving slow work out of request handlers, adding email sending, webhooks, report generation, or scheduled tasks, or fixing flaky jobs.",
       "expected": {
         "skills": [
           "background-jobs"
@@ -1281,7 +1281,7 @@
       "category": "skill-discovery",
       "skill": "faq-generation",
       "type": "positive",
-      "input": "I need help with this: Create useful FAQ sections and pages from real audience questions: gather the questions people actually ask, answer them directly, and structure them for readers and search. Use when adding an FAQ section to a page, building a dedicated FAQ page, or answering common questions from support tickets and search queries. Trigger keywords: FAQ, frequently asked questions, FAQ page, FAQ section, common questions, Q&A, FAQ schema.",
+      "input": "I need help with this: Create useful FAQ sections and pages from real audience questions: gather the questions people actually ask, answer them directly, and structure them for readers and search. Use when adding an FAQ section to a page, building a dedicated FAQ page, or answering common questions from support tickets and search queries. Covers FAQPage markup and the FAQ rich result: Google removed the FAQ rich result — first limiting it to government and health sites in August 2023, then ending it for all sites on May 7, 2026 — so FAQPage markup no longer produces a rich result in Google Search. Trigger keywords: FAQ, frequently asked questions, FAQ page, FAQ section, common questions, Q&A, FAQ schema, FAQPage, FAQ rich result, rich results, FAQ markup, government sites, health sites.",
       "expected": {
         "skills": [
           "faq-generation"
@@ -2905,7 +2905,7 @@
       "category": "skill-discovery",
       "skill": "secrets-management",
       "type": "positive",
-      "input": "I need help with this: Store, rotate, and use secrets (API keys, tokens, passwords, certificates) safely. Use when adding a new secret to a project, moving secrets out of code into a secret manager or environment variables, setting up CI secrets, rotating a leaked credential, or auditing a codebase for committed secrets.",
+      "input": "I need help with this: Store API keys securely and manage secrets (API keys, tokens, passwords, certificates) safely: store secrets in a secret manager or environment variables, rotate them, and keep them out of code. Use when adding a new secret to a project, moving secrets out of code into a secret manager or environment variables, setting up CI secrets, rotating a leaked credential, or auditing a codebase for committed secrets. Trigger keywords: API keys, secrets, store secrets, store API keys securely, environment variables, secret management, .env, secret manager.",
       "expected": {
         "skills": [
           "secrets-management"
@@ -3003,7 +3003,7 @@
       "category": "skill-discovery",
       "skill": "seo-audit",
       "type": "positive",
-      "input": "I need help with this: Run a full SEO audit of a website: crawlability, indexation, on-page elements, technical health, content quality, and backlink profile, then produce a prioritized findings report. Use when asked to audit a site, diagnose a traffic drop, review SEO health, or find ranking issues.",
+      "input": "I need help with this: Run a full SEO audit of a website: crawlability, indexation, on-page elements, technical health, content quality, and backlink profile, then score every finding by severity and produce a prioritized findings report. Use when asked to audit a site, diagnose a traffic drop, review SEO health, or find ranking issues.",
       "expected": {
         "skills": [
           "seo-audit"

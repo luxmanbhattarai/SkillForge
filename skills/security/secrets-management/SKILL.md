@@ -1,11 +1,14 @@
 ---
 name: secrets-management
 description: >
-  Store, rotate, and use secrets (API keys, tokens, passwords,
-  certificates) safely. Use when adding a new secret to a project,
-  moving secrets out of code into a secret manager or environment
-  variables, setting up CI secrets, rotating a leaked credential, or
-  auditing a codebase for committed secrets.
+  Store API keys securely and manage secrets (API keys, tokens, passwords,
+  certificates) safely: store secrets in a secret manager or environment
+  variables, rotate them, and keep them out of code. Use when adding a new
+  secret to a project, moving secrets out of code into a secret manager or
+  environment variables, setting up CI secrets, rotating a leaked credential,
+  or auditing a codebase for committed secrets. Trigger keywords: API keys,
+  secrets, store secrets, store API keys securely, environment variables,
+  secret management, .env, secret manager.
 license: MIT
 metadata:
   version: "1.0.0"

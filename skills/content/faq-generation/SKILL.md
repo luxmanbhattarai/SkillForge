@@ -5,8 +5,13 @@ description: >
   the questions people actually ask, answer them directly, and structure
   them for readers and search. Use when adding an FAQ section to a page,
   building a dedicated FAQ page, or answering common questions from support
-  tickets and search queries. Trigger keywords: FAQ, frequently asked
-  questions, FAQ page, FAQ section, common questions, Q&A, FAQ schema.
+  tickets and search queries. Covers FAQPage markup and the FAQ rich result:
+  Google removed the FAQ rich result — first limiting it to government and
+  health sites in August 2023, then ending it for all sites on May 7, 2026 —
+  so FAQPage markup no longer produces a rich result in Google Search.
+  Trigger keywords: FAQ, frequently asked questions, FAQ page, FAQ section,
+  common questions, Q&A, FAQ schema, FAQPage, FAQ rich result, rich results,
+  FAQ markup, government sites, health sites.
 license: MIT
 metadata:
   version: "1.0.0"

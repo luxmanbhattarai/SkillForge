@@ -84,6 +84,7 @@ to do anything?" without making the reader dig through commit history.
    request or issue where it helps.
 6. Call out breaking changes explicitly, with a migration path:
    what breaks, why, and exactly what the user must change.
+   A breaking change without a migration path is an incomplete entry.
 7. Add the release date and the version number to the entry, and
    link the version to the release or tag where the project hosts
    releases.
@@ -171,6 +172,7 @@ to do anything?" without making the reader dig through commit history.
 - Vague entries ("Various fixes", "Improved performance") that tell
   the reader nothing.
 - Breaking changes buried in a list with no migration guidance.
+  A breaking change without a migration path is an incomplete entry.
 - Listing internal changes users cannot observe, drowning the
   entries that matter.
 - Forgetting to move the "Unreleased" section to a dated version

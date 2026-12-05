@@ -69,6 +69,7 @@ the wrong thing.
 8. List internal links the piece must include and the pages it must not duplicate.
 9. State the acceptance criteria: what "done" looks like, including the `editorial-review` checklist.
 10. Add the deadline, the owner, and the reviewer, then hand the brief to the writer.
+11. Never promise rankings or traffic in the brief.
 
 ## Implementation Standards
 
@@ -157,6 +158,7 @@ before any writer sees it.
 - Forgetting acceptance criteria, so "done" is decided by argument after the draft arrives.
 - Letting the outline grow until the piece tries to cover three topics.
 - Skipping the "do not cover" section, so the draft drifts into other pages' territory.
+- Promising rankings or traffic in the brief. Never promise rankings or traffic in the brief.
 
 ## Examples
 

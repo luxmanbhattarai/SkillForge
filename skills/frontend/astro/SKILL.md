@@ -89,6 +89,8 @@ to write content for.
    layouts under `src/layouts/`; put reusable UI in `src/components/`.
 3. Define content collections in `src/content.config.ts` with a schema
    (using the content layer API) so frontmatter is typed and validated.
+   Import Zod from `astro/zod` (`import { z } from 'astro/zod'`) for
+   the collection schema — never import `z` from `astro:content`.
 4. Write pages as `.astro` components: frontmatter script at the top for
    data fetching and imports, HTML-like markup below, scoped `<style>`
    blocks for component CSS.

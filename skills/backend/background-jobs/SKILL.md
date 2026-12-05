@@ -1,10 +1,12 @@
 ---
 name: background-jobs
 description: >
-  Design and run background jobs reliably: job definition, retries with
-  backoff, idempotency, scheduling, dead-letter handling, and observability.
-  Use when moving slow work out of request handlers, adding email sending,
-  webhooks, report generation, or scheduled tasks, or fixing flaky jobs.
+  Design and run background jobs reliably: make the job idempotent, choose
+  the retry policy, and define the failure path — plus job definition, retries
+  with backoff, idempotency, scheduling, dead-letter handling, and
+  observability. Use when moving slow work out of request handlers, adding
+  email sending, webhooks, report generation, or scheduled tasks, or fixing
+  flaky jobs.
 license: MIT
 metadata:
   version: "1.0.0"

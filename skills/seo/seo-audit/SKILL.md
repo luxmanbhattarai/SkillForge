@@ -3,8 +3,9 @@ name: seo-audit
 description: >
   Run a full SEO audit of a website: crawlability, indexation, on-page
   elements, technical health, content quality, and backlink profile, then
-  produce a prioritized findings report. Use when asked to audit a site,
-  diagnose a traffic drop, review SEO health, or find ranking issues.
+  score every finding by severity and produce a prioritized findings report.
+  Use when asked to audit a site, diagnose a traffic drop, review SEO health,
+  or find ranking issues.
 license: MIT
 metadata:
   version: "1.0.0"
