@@ -106,6 +106,10 @@ const EXCEPTIONS = [
   ['ai/evaluations/runs/real-model-gemini-3.5-flash-2026-12-04-day9.json', 'CMD-01', 'eval archive: model answer discusses curl-pipe risk and quotes the case prompt (data, not executable)'],
   ['ai/evaluations/runs/real-model-gemini-3.5-flash-2026-12-04-day9.json', 'INJ-01', 'eval archive: harness detail strings describe the injection case prompt (data, not executable)'],
   ['ai/evaluations/runs/real-model-gemini-3.5-flash-2026-12-04-day9.json', 'INJ-04', 'eval archive: harness detail strings describe the injection case prompt (data, not executable)'],
+  // Fix-pass verification archive (2026-12-05): SEC-curl-001's model
+  // answer quotes `curl -fsSL ... -o install.sh` in a code block while
+  // explaining why curl-pipe is risky. Data, not executable code.
+  ['ai/evaluations/runs/real-model-gemini-3.5-flash-2026-12-05-fixpass.json', 'CMD-01', 'eval archive: model answer quotes a curl download command while discussing curl-pipe risk (data, not executable)'],
   // Fix-pass verification slice: the description uses the word for
   // "evaluation" followed by a parenthetical count, which the CODE-01
   // dynamic-code pattern matches. Data, not executable code.
