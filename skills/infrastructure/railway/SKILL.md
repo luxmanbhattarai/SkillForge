@@ -15,7 +15,7 @@ metadata:
   category: infrastructure
   maintainer: skills-library
   source: original
-  last_verified: "2026-11-22"
+  last_verified: "2026-12-06"
 compatibility: Requires a Railway account, a Git repository or a local project directory, and network access to Railway.
 ---
 
@@ -70,14 +70,18 @@ reproducible, observable, and reversible.
   Infrastructure as Code (a `.railway/railway.ts` file managed with
   `railway config plan` and `railway config apply`); do not start a new
   service on the old files. Existing Config as Code files stop being
-  read on 2026-12-01 (hard cutoff); migrate with
-  `railway config migrate` before then.
+  read on 2027-01-01 (hard cutoff, per current Railway docs); migrate
+  with `railway config migrate` before then. Note: Railway's CLI
+  warning and support answers still cite 2026-12-01, so treat
+  2026-12-01 as the safe planning date and migrate now rather than
+  relying on the extra month.
 - Version range: none — Railway is a managed platform with no pinned version.
 
 ## Official Documentation
 
 - [Railway Documentation](https://docs.railway.com/) — the docs home for
   projects, services, deployments, variables, and databases.
+- [Railway Infrastructure as Code](https://docs.railway.com/infrastructure-as-code) — Config as Code deprecation, the 2027-01-01 cutoff, and `railway config migrate` / `plan` / `apply`.
 - [Railway CLI: railway add](https://docs.railway.com/cli/add) — adding
   services and databases from the CLI.
 - [Railway CLI: railway postgres](https://docs.railway.com/cli/postgres) —
