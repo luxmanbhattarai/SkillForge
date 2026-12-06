@@ -1,7 +1,7 @@
 {
   "name": "skillforge",
   "version": "1.0.0",
-  "generated": "2026-11-22",
+  "generated": "2026-12-06",
   "categories": [
     "ai-engineering",
     "architecture",
@@ -3446,7 +3446,7 @@
       "license": "MIT",
       "maintainer": "skills-library",
       "compatibility": "Requires a Railway account, a Git repository or a local project directory, and network access to Railway.",
-      "last_verified": "2026-11-22",
+      "last_verified": "2026-12-06",
       "related": [
         "aws",
         "deployment",
