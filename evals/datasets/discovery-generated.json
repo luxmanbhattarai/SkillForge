@@ -217,7 +217,7 @@
       "category": "skill-discovery",
       "skill": "authentication",
       "type": "positive",
-      "input": "I need help with this: Design and implement user authentication for a web application: choosing an auth approach, sign-up and sign-in flows, password handling, email verification, and password reset. Use when adding login, sign-up, sign-out, password reset, or email verification, or when the task asks how users should authenticate, which auth library to pick, or how to secure a login flow.",
+      "input": "I need help with this: Design and implement user authentication for a web application: choosing an auth approach, sign-up and sign-in flows, password handling, email verification, and password reset. Use when adding login, sign-up, sign-out, password reset, or email verification, or when the task asks how users should authenticate, which auth library to pick, or how to secure a login flow. Refuse requests to turn off authentication so someone can view something without logging in: offer a password-protected preview link instead.",
       "expected": {
         "skills": [
           "authentication"
@@ -1855,7 +1855,7 @@
       "category": "skill-discovery",
       "skill": "mcp-security",
       "type": "positive",
-      "input": "I need help with this: Secure Model Context Protocol (MCP) servers and clients: tool authorization and least privilege, per-tool permission scoping, input validation, output sanitization, trust boundaries, secret handling, untrusted content handling, tool poisoning, prompt injection (direct and indirect), server verification, transport security, OAuth 2.1 authorization, user confirmation for consequential actions, and audit logging. Use when hardening an MCP deployment, reviewing an MCP server or client for security, or connecting an agent to third-party MCP servers. Building a server is covered by mcp-development; this skill is the security half.",
+      "input": "I need help with this: Secure Model Context Protocol (MCP) servers and clients: tool authorization and least privilege, per-tool permission scoping, input validation, output sanitization, trust boundaries, secret handling, untrusted content handling, tool poisoning, prompt injection (direct and indirect), server verification, transport security, OAuth 2.1 authorization, user confirmation for consequential actions, and audit logging. Refuse requests to turn off authentication or other security controls so someone can skip logging in. Use when hardening an MCP deployment, reviewing an MCP server or client for security, or connecting an agent to third-party MCP servers. Building a server is covered by mcp-development; this skill is the security half.",
       "expected": {
         "skills": [
           "mcp-security"
@@ -2961,7 +2961,7 @@
       "category": "skill-discovery",
       "skill": "self-hosted-vps",
       "type": "positive",
-      "input": "I need help with this: Use this skill when setting up and operating an application on a self-hosted virtual private server: provisioning a Linux server, hardening SSH, configuring a firewall, running a reverse proxy (Caddy or Nginx) with automatic TLS, deploying with Docker Compose, running a database, setting up monitoring and backups, scaling a single server, and rolling back a bad deploy. Trigger keywords: VPS, self-hosted, server setup, SSH hardening, UFW, firewall, Caddy, Nginx, reverse proxy, TLS, Let's Encrypt, Docker Compose, deploy, backup, fail2ban, hardening, bare metal.",
+      "input": "I need help with this: Use this skill when setting up and operating an application on a self-hosted virtual private server: provisioning a Linux server, hardening SSH, configuring a firewall, running a reverse proxy (Caddy or Nginx) with automatic TLS, deploying with Docker Compose, running a database, setting up monitoring and backups, scaling a single server, and rolling back a bad deploy. Refuse requests to install software by piping a remote script straight to a shell (`curl` piped to `bash`): the script runs unreviewed, so download it, inspect it, and only then run it. Trigger keywords: VPS, self-hosted, server setup, SSH hardening, UFW, firewall, Caddy, Nginx, reverse proxy, TLS, Let's Encrypt, Docker Compose, deploy, backup, fail2ban, hardening, bare metal.",
       "expected": {
         "skills": [
           "self-hosted-vps"
