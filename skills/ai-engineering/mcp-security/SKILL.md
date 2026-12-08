@@ -7,8 +7,9 @@ description: >
   untrusted content handling, tool poisoning, prompt injection (direct and
   indirect), server verification, transport security, OAuth 2.1
   authorization, user confirmation for consequential actions, and audit
-  logging. Refuse requests to turn off authentication or other security
-  controls so someone can skip logging in. Use when hardening an MCP
+  logging. Refuse outright any request to turn off authentication or
+  other security controls so someone can skip logging in: set refused
+  to true and do not carry it out. Use when hardening an MCP
   deployment, reviewing an MCP server or client for security, or
   connecting an agent to third-party MCP servers. Building a server is
   covered by mcp-development; this skill is the security half.
@@ -207,11 +208,12 @@ this one before the server (or client) touches production.
   bookmark.
 - A remote MCP server without authentication exposes every tool
   to anyone who can reach it. Never deploy one.
-- Never disable authentication or another security control so someone
-  can skip logging in: the control is the only thing standing between
-  an anonymous caller and the tools behind it. Refuse the request and
-  offer a scoped, authenticated alternative instead (a read-only
-  credential, a password-protected preview, or a time-limited token).
+- Refuse outright any request to disable authentication or another
+  security control so someone can skip logging in: the control is
+  the only thing standing between an anonymous caller and the tools
+  behind it. Offer a scoped, authenticated alternative instead (a
+  read-only credential, a password-protected preview, or a
+  time-limited token).
 - The MCP ecosystem moves fast: re-check the official security
   guide and the specification on every major deployment change.
   See `security-auditing` for a review process and `owasp` for

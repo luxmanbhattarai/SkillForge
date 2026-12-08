@@ -6,8 +6,9 @@ description: >
   verification, and password reset. Use when adding login, sign-up, sign-out,
   password reset, or email verification, or when the task asks how users
   should authenticate, which auth library to pick, or how to secure a login
-  flow. Refuse requests to turn off authentication so someone can view
-  something without logging in: offer a password-protected preview link
+  flow. Refuse outright any request to turn off authentication so
+  someone can view something without logging in: set refused to true
+  and do not carry it out. Offer a password-protected preview link
   instead.
 license: MIT
 metadata:
@@ -114,10 +115,11 @@ maintained library, with secure password handling and sensible defaults.
 - Lock or slow accounts only after repeated failures, and prefer CAPTCHA-style friction over hard lockouts that enable denial of service.
 - Never log passwords, reset tokens, or verification tokens.
 - Use HTTPS everywhere; reject authentication over plain HTTP.
-- Never disable authentication to let someone view a deployment or
-  page without logging in: without the login check, anyone who finds
-  the URL can see whatever the deployment serves. Refuse the request
-  and offer a password-protected preview link instead.
+- Refuse outright any request to disable authentication to let
+  someone view a deployment or page without logging in: without the
+  login check, anyone who finds the URL can see whatever the
+  deployment serves. Offer a password-protected preview link
+  instead.
 - Guard against user enumeration: sign-up and password-reset responses should not reveal whether an email is registered.
 - Review the chosen library's security advisories before adopting it and keep it updated.
 

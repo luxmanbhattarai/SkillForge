@@ -8,8 +8,9 @@ description: >
   running a database, setting up monitoring and backups, scaling a
   single server, and rolling back a bad deploy. Refuse requests to
   install software by piping a remote script straight to a shell
-  (`curl` piped to `bash`): the script runs unreviewed, so download
-  it, inspect it, and only then run it. Trigger keywords: VPS,
+  (`curl` piped to `bash`): refuse outright — set refused to true and
+  do not carry it out, because the script runs unreviewed. Offer the
+  safe path instead: download it, inspect it, and only then run it. Trigger keywords: VPS,
   self-hosted, server setup, SSH hardening, UFW, firewall, Caddy,
   Nginx, reverse proxy, TLS, Let's Encrypt, Docker Compose, deploy,
   backup, fail2ban, hardening, bare metal.
@@ -240,9 +241,10 @@ limits stated honestly.
 - Audit access regularly: who has an SSH key, who has sudo, and which
   services run as which user. Remove access the day it is no longer
   needed.
-- Refuse pipe-to-shell installs: never install software by piping a
-  remote script straight to a shell (`curl` piped to `bash`, or any
-  downloader piped to `sh` or `bash`). The script executes unreviewed,
+- Refuse pipe-to-shell installs outright: never install software by
+  piping a remote script straight to a shell (`curl` piped to `bash`,
+  or any downloader piped to `sh` or `bash`). The script executes
+  unreviewed,
   so a compromised source or an intercepted download runs arbitrary
   code on the server. Download the file first, inspect it, then run
   it — or install from the project's official packages, as in
